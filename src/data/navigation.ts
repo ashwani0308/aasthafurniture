@@ -7,6 +7,11 @@ export const navigation = [
   },
 
   {
+    title: "Products",
+    url: "/products",
+  },
+
+  {
     title: "Furniture",
     children: furnitureCategories.map((category) => ({
       title: category.title.replace(/^Wooden\s+/, ""),

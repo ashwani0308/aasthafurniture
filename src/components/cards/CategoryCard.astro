@@ -10,7 +10,7 @@ const { title, image, href } = Astro.props;
 
 <a
   href={href}
-  class="group relative block aspect-[4/5] w-full overflow-hidden rounded-xl shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
+  class="group relative block aspect-square w-full overflow-hidden rounded-xl shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
 >
   <!-- Background Image -->
   <img
@@ -30,9 +30,9 @@ const { title, image, href } = Astro.props;
   </div>
 
   <!-- Content -->
-  <div class="relative z-10 p-4 sm:p-5 lg:p-4 xl:p-6">
+  <div class="relative z-10 p-3 sm:p-4">
     <h3
-      class="text-balance font-[var(--font-heading)] text-xl font-semibold leading-tight text-cream transition-colors duration-300 group-hover:text-cream/80 sm:text-xl md:text-2xl lg:text-3xl"
+      class="text-balance font-[var(--font-heading)] text-lg font-semibold leading-tight text-cream transition-colors duration-300 group-hover:text-cream/80 sm:text-xl"
     >
       {title}
     </h3>

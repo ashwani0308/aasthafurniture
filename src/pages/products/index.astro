@@ -1,0 +1,106 @@
+---
+import Container from "../../components/Container.astro";
+import ProductCard from "../../components/cards/ProductCard.astro";
+import MainLayout from "../../layouts/MainLayout.astro";
+import { productCategories, products } from "../../data/products/index";
+
+const description =
+  "Browse furniture from Aastha Furniture in Muzaffarpur. Filter the collection by category and call us for product pricing and details.";
+---
+
+<MainLayout
+  title="Furniture Products | Aastha Furniture"
+  description={description}
+>
+  <section class="bg-cream px-4 pb-16 pt-32 sm:px-8 lg:px-10">
+    <Container>
+      <header class="mx-auto max-w-3xl text-center">
+        <p
+          class="text-sm font-medium uppercase tracking-[0.16em] text-secondary"
+        >
+          Made with care in Muzaffarpur
+        </p>
+        <h1 class="mt-3 text-4xl font-medium text-stone-900 sm:text-5xl">
+          Our Products
+        </h1>
+        <p class="mt-4 text-base leading-7 text-stone-600">
+          Explore our furniture collection. Choose a product to see details and
+          call us for current pricing.
+        </p>
+      </header>
+
+      <div
+        class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+      >
+        <p id="product-count" class="text-sm text-stone-600" aria-live="polite">
+          Showing {products.length} products
+        </p>
+        <div class="flex items-center gap-3">
+          <label for="category-filter" class="font-medium text-stone-800">
+            Filter by category
+          </label>
+          <select
+            id="category-filter"
+            class="min-w-52 border border-stone-300 bg-white px-4 py-3 text-stone-800 focus:border-secondary focus:outline-none"
+          >
+            <option value="all">All products</option>
+            {
+              productCategories.map((category) => (
+                <option value={category.slug}>{category.title}</option>
+              ))
+            }
+          </select>
+        </div>
+      </div>
+
+      <div
+        id="product-grid"
+        class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+      >
+        {products.map((product) => <ProductCard product={product} />)}
+      </div>
+      <p id="empty-results" class="mt-10 hidden text-center text-stone-600">
+        No products found in this category.
+      </p>
+    </Container>
+  </section>
+</MainLayout>
+
+<script>
+  const filter = document.querySelector<HTMLSelectElement>("#category-filter");
+  const grid = document.querySelector<HTMLElement>("#product-grid");
+  const count = document.querySelector<HTMLElement>("#product-count");
+  const emptyResults = document.querySelector<HTMLElement>("#empty-results");
+
+  if (!filter || !grid || !count || !emptyResults) {
+    throw new Error("Product listing controls could not be initialized");
+  }
+
+  const cards = Array.from(grid.querySelectorAll<HTMLElement>(".product-card"));
+  const requestedCategory = new URLSearchParams(window.location.search).get(
+    "category",
+  );
+  if (
+    requestedCategory &&
+    Array.from(filter.options).some(
+      (option) => option.value === requestedCategory,
+    )
+  ) {
+    filter.value = requestedCategory;
+  }
+
+  const applyFilter = () => {
+    const visibleCards = cards.filter((card) => {
+      const visible =
+        filter.value === "all" || card.dataset.category === filter.value;
+      card.hidden = !visible;
+      return visible;
+    });
+
+    count.textContent = `Showing ${visibleCards.length} ${visibleCards.length === 1 ? "product" : "products"}`;
+    emptyResults.classList.toggle("hidden", visibleCards.length > 0);
+  };
+
+  filter.addEventListener("change", applyFilter);
+  applyFilter();
+</script>

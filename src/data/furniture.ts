@@ -1,8 +1,3 @@
-export interface FurnitureGalleryImage {
-  src: string;
-  alt: string;
-}
-
 export interface FurnitureCategory {
   slug: string;
   title: string;
@@ -48,7 +43,6 @@ export interface FurnitureCategory {
       href: string;
     };
   };
-  gallery: readonly FurnitureGalleryImage[];
 }
 
 const furnitureModules = import.meta.glob<{ default: FurnitureCategory }>(

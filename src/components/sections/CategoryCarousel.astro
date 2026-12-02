@@ -42,14 +42,17 @@ const {
   autoplay = true,
   autoplayDelay = 4000,
 } = Astro.props;
+
+const carouselItems = loop ? [...items, ...items] : [...items];
 ---
 
 <section
-  class="relative px-4"
+  class="category-carousel relative px-4"
   data-loop={loop}
   data-autoplay={autoplay}
   data-delay={autoplayDelay}
   data-show-dots={showDots}
+  data-slide-count={items.length}
 >
   <Container>
     <SectionHeading
@@ -58,23 +61,25 @@ const {
       subtext={headingContent.subtext}
     />
   </Container>
-  <div class="embla overflow-hidden pt-2">
-    <div class="embla__container">
-      {
-        items.map((item) => (
-          <div class="embla__slide category-carousel__slide px-2">
-            <CategoryCard
-              title={item.title}
-              image={item.image}
-              href={item.href}
-            />
-          </div>
-        ))
-      }
+  <Container>
+    <div class="embla overflow-hidden pt-2">
+      <div class="embla__container">
+        {
+          carouselItems.map((item) => (
+            <div class="embla__slide category-carousel__slide px-2">
+              <CategoryCard
+                title={item.title}
+                image={item.image}
+                href={item.href}
+              />
+            </div>
+          ))
+        }
+      </div>
     </div>
-  </div>
 
-  {showDots && <div class="embla-dots" />}
+    {showDots && <div class="embla-dots" />}
+  </Container>
 </section>
 
 <script>
@@ -82,79 +87,84 @@ const {
   import Autoplay from "embla-carousel-autoplay";
 
   function initEmbla() {
-    document.querySelectorAll<HTMLElement>(".embla").forEach((viewport) => {
-      if (viewport.dataset.init) return;
+    document
+      .querySelectorAll<HTMLElement>(".category-carousel .embla")
+      .forEach((viewport) => {
+        if (viewport.dataset.init) return;
 
-      viewport.dataset.init = "true";
+        const root = viewport.closest<HTMLElement>(".category-carousel");
+        if (!root) return;
 
-      const root = viewport.parentElement;
+        const slideCount = Number(root.dataset.slideCount);
+        if (!slideCount) return;
 
-      if (!root) return;
+        viewport.dataset.init = "true";
 
-      const loop = root.dataset.loop === "true";
+        const loop = root.dataset.loop === "true";
 
-      const autoplay = root.dataset.autoplay === "true";
+        const autoplay = root.dataset.autoplay === "true";
 
-      const delay = Number(root.dataset.delay) || 4000;
+        const delay = Number(root.dataset.delay) || 4000;
 
-      const plugins = [];
+        const plugins = [];
 
-      if (autoplay) {
-        plugins.push(
-          Autoplay({
-            delay,
+        if (autoplay) {
+          plugins.push(
+            Autoplay({
+              delay,
 
-            stopOnInteraction: false,
+              stopOnInteraction: false,
 
-            stopOnMouseEnter: true,
-          }),
+              stopOnMouseEnter: true,
+            }),
+          );
+        }
+
+        const embla = EmblaCarousel(
+          viewport,
+          {
+            align: "start",
+            loop,
+          },
+          plugins,
         );
-      }
 
-      const embla = EmblaCarousel(
-        viewport,
-        {
-          align: "start",
-          loop,
-        },
-        plugins,
-      );
+        /* Dots */
 
-      /* Dots */
+        const dots = root.querySelector(".embla-dots");
 
-      const dots = root.querySelector(".embla-dots");
+        if (dots) {
+          dots.innerHTML = "";
 
-      if (dots) {
-        dots.innerHTML = "";
+          Array.from({ length: slideCount }, (_, index) => {
+            const dot = document.createElement("button");
 
-        embla.scrollSnapList().forEach((_, index) => {
-          const dot = document.createElement("button");
+            dot.className = "embla-dot";
+            dot.setAttribute("aria-label", `Go to category slide ${index + 1}`);
 
-          dot.className = "embla-dot";
+            dot.addEventListener("click", () => {
+              embla.scrollTo(index);
+            });
 
-          dot.addEventListener("click", () => {
-            embla.scrollTo(index);
+            dots.appendChild(dot);
           });
 
-          dots.appendChild(dot);
-        });
+          const updateDots = () => {
+            dots.querySelectorAll(".embla-dot").forEach((dot, index) => {
+              dot.classList.toggle(
+                "active",
 
-        const updateDots = () => {
-          dots.querySelectorAll(".embla-dot").forEach((dot, index) => {
-            dot.classList.toggle(
-              "active",
+                embla.selectedScrollSnap() % slideCount === index,
+              );
+            });
+          };
 
-              embla.selectedScrollSnap() === index,
-            );
-          });
-        };
+          embla.on("select", updateDots);
+          embla.on("reInit", updateDots);
 
-        embla.on("select", updateDots);
-        embla.on("reInit", updateDots);
-
-        updateDots();
-      }
-    });
+          updateDots();
+        }
+      });
   }
 
   initEmbla();
@@ -173,20 +183,21 @@ const {
     }
   }
 
-  @media (min-width: 1024px) {
+  @media (min-width: 768px) {
     .category-carousel__slide {
       flex-basis: 25%;
     }
   }
 
-  @media (min-width: 1200px) {
-    .category-carousel__slide {
-      flex-basis: 20%;
-    }
-
-  @media (min-width: 1600px) {
+  @media (min-width: 1024px) {
     .category-carousel__slide {
       flex-basis: 16.666667%;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .category-carousel__slide {
+      flex-basis: 14.285714%;
     }
   }
 </style>

@@ -1,7 +1,7 @@
 ---
-import "@fancyapps/ui/dist/fancybox/fancybox.css";
 import Container from "../Container.astro";
 import SectionHeading from "../SectionHeading.astro";
+import ProductCard from "../cards/ProductCard.astro";
 import type { RecentWorkContent } from "../../data";
 
 interface Props {
@@ -21,118 +21,37 @@ const { content } = Astro.props;
     />
   </Container>
   <Container className="relative z-10">
-    <div class="justified-gallery">
-      {
-        content.works.map((work, index) => (
-          <a
-            class="gallery-item"
-            href={work.src}
-            data-fancybox="recent-works"
-            aria-label={`View ${work.alt} full size`}
-          >
-            <img
-              src={work.src}
-              alt={work.alt}
-              loading={index < 4 ? "eager" : "lazy"}
-              decoding="async"
-            />
-            <span class="zoom-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none">
-                <>
-                  <circle cx="10.8" cy="10.8" r="6.8" />
-                  <path d="m16 16 5 5M10.8 7.5v6.6M7.5 10.8h6.6" />
-                </>
-              </svg>
-            </span>
-          </a>
-        ))
-      }
+    <div class="product-grid">
+      {content.products.map((product) => <ProductCard product={product} />)}
+    </div>
+    <div class="mt-8 text-center">
+      <a class="btn btn-primary btn-md" href={content.button.href}>
+        {content.button.label}
+      </a>
     </div>
   </Container>
 </section>
 
-<script>
-  import { Fancybox } from "@fancyapps/ui/dist/fancybox/";
-
-  Fancybox.bind("[data-fancybox='recent-works']", {
-    theme: "auto",
-    Carousel: {
-      Arrows: false,
-      Toolbar: {
-        display: {
-          left: [],
-          middle: [],
-          right: ["close"],
-        },
-      },
-      transition: "slide",
-    },
-  });
-</script>
-
 <style>
-  .justified-gallery {
+  .product-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(0.55rem, 1.5vw, 1rem);
-  }
-  .gallery-item {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1;
-    overflow: hidden;
-    background: #e7e3dc;
-    cursor: zoom-in;
-  }
-  .gallery-item img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.45s ease;
-  }
-  .gallery-item:hover img,
-  .gallery-item:focus-visible img {
-    transform: scale(1.04);
-  }
-  .zoom-icon {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    color: white;
-    background: rgb(25 24 21 / 0%);
-    opacity: 0;
-    transition:
-      opacity 0.25s ease,
-      background 0.25s ease;
-  }
-  .gallery-item:hover .zoom-icon,
-  .gallery-item:focus-visible .zoom-icon {
-    opacity: 1;
-    background: rgb(25 24 21 / 28%);
-  }
-  .zoom-icon svg {
-    width: 2.6rem;
-    height: 2.6rem;
-    stroke: currentColor;
-    stroke-width: 1.5;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 1rem;
   }
 
-  @media (min-width: 640px) {
-    .justified-gallery {
+  @media (min-width: 520px) {
+    .product-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 900px) {
+    .product-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 1200px) {
+    .product-grid {
       grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-  @media (min-width: 1024px) {
-    .justified-gallery {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .gallery-item img,
-    .zoom-icon {
-      transition: none;
     }
   }
 </style>
