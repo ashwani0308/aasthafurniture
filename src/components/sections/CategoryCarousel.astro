@@ -62,7 +62,7 @@ const carouselItems = loop ? [...items, ...items] : [...items];
     />
   </Container>
   <Container>
-    <div class="embla overflow-hidden pt-2">
+    <div class="embla overflow-hidden">
       <div class="embla__container">
         {
           carouselItems.map((item) => (
@@ -173,6 +173,11 @@ const carouselItems = loop ? [...items, ...items] : [...items];
 </script>
 
 <style>
+  .embla {
+    margin-block: -1.25rem;
+    padding-block: 1.25rem;
+  }
+
   .category-carousel__slide {
     flex-basis: 50%;
   }

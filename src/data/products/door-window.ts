@@ -2,13 +2,13 @@ import type { Product } from "./types";
 
 export const doorWindowProducts: Product[] = [
   {
-    slug: "door-window-wooden-doors-and-windows",
-    name: "Wooden Doors & Windows",
+    slug: "doors-and-windows",
+    name: "Teak Wood Doors & Windows",
     categorySlug: "door-window",
     categoryName: "Wooden Doors & Windows",
-    image: "/images/furniture/door-and-window/door-and-window.webp",
-    price: "Price on request",
+    image: "/images/gallery/doors_window/wooden_doors_and _window.webp",
+    price: "Price varies by size and design",
     description:
-      "Explore our wooden doors and windows. Call or visit Aastha Furniture to discuss available designs, dimensions, materials, and customization.",
+      "Indoor wooden doors and windows made from teak wood and finished with polish. Prices vary by size and design; call us to request a quotation.",
   },
 ];

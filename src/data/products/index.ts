@@ -1,24 +1,14 @@
 import { bedroomProducts } from "./bedroom";
-import { diningRoomProducts } from "./dining-room";
 import { doorWindowProducts } from "./door-window";
 import { livingRoomProducts } from "./living-room";
-import { officeProducts } from "./office";
-import { outdoorFurnitureProducts } from "./outdoor-furniture";
-import { poojaMandapProducts } from "./pooja-mandap";
-import { storageProducts } from "./storage";
 import type { Product } from "./types";
 
 export type { Product } from "./types";
 
 export const products: Product[] = [
   ...bedroomProducts,
-  ...diningRoomProducts,
   ...livingRoomProducts,
   ...doorWindowProducts,
-  ...officeProducts,
-  ...outdoorFurnitureProducts,
-  ...storageProducts,
-  ...poojaMandapProducts,
 ];
 
 export const productCategories = Array.from(
@@ -32,11 +22,9 @@ export const productCategories = Array.from(
 
 const homepageProductSlugs = [
   "bedroom-king-size-beds",
+  "bedroom-queen-size-beds",
   "living-room-sofa-sets",
-  "dining-room-6-seater-dining-sets",
-  "door-window-wooden-doors-and-windows",
-  "pooja-mandap-pooja-mandaps",
-  "office-office-furniture",
+  "doors-and-windows",
 ];
 
 export const homepageRecentProducts = homepageProductSlugs.map((slug) => {
