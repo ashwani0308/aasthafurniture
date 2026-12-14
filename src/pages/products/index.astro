@@ -1,0 +1,194 @@
+---
+import Container from "../../components/Container.astro";
+import ProductCard from "../../components/cards/ProductCard.astro";
+import MainLayout from "../../layouts/MainLayout.astro";
+import { productCategories, products } from "../../data/products/index";
+
+const description =
+  "Browse furniture from Aastha Furniture in Muzaffarpur. Filter the collection by category and call us for product pricing and details.";
+---
+
+<MainLayout
+  title="Furniture Products | Aastha Furniture"
+  description={description}
+>
+  <section class="bg-cream px-4 pb-16 pt-32 sm:px-8 lg:px-10">
+    <Container>
+      <header class="mx-auto max-w-3xl text-center">
+        <p
+          class="text-sm font-medium uppercase tracking-[0.16em] text-secondary"
+        >
+          Made with care in Muzaffarpur
+        </p>
+        <h1 class="mt-3 text-4xl font-medium text-stone-900 sm:text-5xl">
+          Our Products
+        </h1>
+        <p class="mt-4 text-base leading-7 text-stone-600">
+          Explore our furniture collection. Choose a product to see details and
+          call us for current pricing.
+        </p>
+      </header>
+
+      <div class="mt-10">
+        <div
+          id="category-filter"
+          class="category-filter -mx-4 flex flex-nowrap gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:px-0"
+          role="group"
+          aria-label="Filter products by category"
+        >
+          <button
+            type="button"
+            class="category-filter-chip shrink-0 whitespace-nowrap rounded-full"
+            data-category-filter="all"
+            aria-pressed="true"
+          >
+            All products
+          </button>
+          {
+            productCategories.map((category) => (
+              <button
+                type="button"
+                class="category-filter-chip shrink-0 whitespace-nowrap rounded-full"
+                data-category-filter={category.slug}
+                aria-pressed="false"
+              >
+                {category.title}
+              </button>
+            ))
+          }
+        </div>
+        <p
+          id="product-count"
+          class="product-count text-sm text-stone-600"
+          aria-live="polite"
+        >
+          Showing {products.length} products
+        </p>
+      </div>
+
+      <div
+        id="product-grid"
+        class="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+      >
+        {products.map((product) => <ProductCard product={product} />)}
+      </div>
+      <p id="empty-results" class="mt-10 hidden text-center text-stone-600">
+        No products found in this category.
+      </p>
+    </Container>
+  </section>
+</MainLayout>
+
+<script>
+  const filter = document.querySelector<HTMLElement>("#category-filter");
+  const filterButtons = Array.from(
+    document.querySelectorAll<HTMLButtonElement>("[data-category-filter]"),
+  );
+  const grid = document.querySelector<HTMLElement>("#product-grid");
+  const count = document.querySelector<HTMLElement>("#product-count");
+  const emptyResults = document.querySelector<HTMLElement>("#empty-results");
+
+  if (!filter || !filterButtons.length || !grid || !count || !emptyResults) {
+    throw new Error("Product listing controls could not be initialized");
+  }
+
+  const cards = Array.from(grid.querySelectorAll<HTMLElement>(".product-card"));
+  const requestedCategory = new URLSearchParams(window.location.search).get(
+    "category",
+  );
+  let activeCategory = "all";
+
+  if (
+    requestedCategory &&
+    filterButtons.some(
+      (button) => button.dataset.categoryFilter === requestedCategory,
+    )
+  ) {
+    activeCategory = requestedCategory;
+  }
+
+  const applyFilter = () => {
+    const visibleCards = cards.filter((card) => {
+      const visible =
+        activeCategory === "all" ||
+        card.dataset.category === activeCategory;
+      card.hidden = !visible;
+      return visible;
+    });
+
+    filterButtons.forEach((button) => {
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.categoryFilter === activeCategory),
+      );
+    });
+
+    count.textContent = `Showing ${visibleCards.length} ${visibleCards.length === 1 ? "product" : "products"}`;
+    emptyResults.classList.toggle("hidden", visibleCards.length > 0);
+  };
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const category = button.dataset.categoryFilter;
+      if (!category) {
+        throw new Error("Product category filter is missing its category");
+      }
+
+      activeCategory = category;
+      applyFilter();
+    });
+  });
+
+  applyFilter();
+</script>
+
+<style>
+  .category-filter {
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+
+  .category-filter::-webkit-scrollbar {
+    display: none;
+  }
+
+  .category-filter-chip {
+    min-height: 2.5rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--color-primary-200);
+    background: white;
+    color: var(--color-primary);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.25;
+    transition:
+      background-color var(--transition-fast),
+      border-color var(--transition-fast),
+      color var(--transition-fast);
+  }
+
+  .category-filter-chip:hover:not([aria-pressed="true"]) {
+    border-color: var(--color-primary);
+    background: var(--color-primary-50);
+  }
+
+  .category-filter-chip[aria-pressed="true"] {
+    border-color: var(--color-primary);
+    background: var(--color-primary);
+    color: var(--light-cream);
+  }
+
+  .category-filter-chip[aria-pressed="true"]:hover {
+    background: var(--color-primary-hover);
+  }
+
+  .category-filter-chip:focus-visible {
+    outline: 2px solid var(--color-secondary);
+    outline-offset: 2px;
+  }
+
+  .product-count {
+    margin-top: 0.5rem;
+  }
+</style>

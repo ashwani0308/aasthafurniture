@@ -10,6 +10,7 @@ import InstagramSlider from "../../components/sections/InstagramSlider.astro";
 
 import { homepageCTAImageContent, homepageCtaContent } from "../../data";
 import { furnitureCategories } from "../../data/furniture.ts";
+import { getProductsByCategory } from "../../data/products/index";
 import type { ServiceHeroContent } from "../../data/services/types";
 
 export function getStaticPaths() {
@@ -24,6 +25,7 @@ export function getStaticPaths() {
 }
 
 const { category } = Astro.props;
+const categoryProducts = getProductsByCategory(category.slug);
 const heroContent: ServiceHeroContent = {
   eyebrow: "Premium Furniture Since 1998",
   heading: category.title,
@@ -37,10 +39,10 @@ const galleryContent = {
   eyebrow: category.gallerySection?.eyebrow ?? "Explore Our Collection",
   heading: category.gallerySection?.heading ?? category.title,
   description: category.gallerySection?.description ?? category.description,
-  works: [...category.gallery],
-  button: category.ctaImageContent?.primaryButton ?? {
-    label: "Contact Us",
-    href: "/contact",
+  products: categoryProducts,
+  button: {
+    label: "View all products",
+    href: `/products?category=${category.slug}`,
   },
 };
 ---
@@ -48,7 +50,7 @@ const galleryContent = {
 <MainLayout title={category.title}>
   <Hero content={heroContent} />
 
-  {category.gallery.length > 0 && <ImageGallery content={galleryContent} />}
+  {categoryProducts.length > 0 && <ImageGallery content={galleryContent} />}
 
   {
     category.textImageContent && (

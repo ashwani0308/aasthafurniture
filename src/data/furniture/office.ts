@@ -74,8 +74,6 @@ const officeFurniture = {
       href: "tel:+919310244463",
     },
   },
-
-  gallery: [],
 } as const satisfies FurnitureCategory;
 
 export default officeFurniture;

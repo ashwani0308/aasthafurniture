@@ -10,31 +10,35 @@ const { title, image, href } = Astro.props;
 
 <a
   href={href}
-  class="group relative block aspect-[4/5] w-full overflow-hidden rounded-xl shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl"
+  class="category-card group block w-full overflow-hidden rounded-xl bg-cream"
 >
-  <!-- Background Image -->
-  <img
-    src={image}
-    alt={title}
-    loading="lazy"
-    class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-  />
-
-  <!-- Top Gradient Overlay -->
-  <div
-    class="absolute inset-0 bg-gradient-to-b
-           from-[rgba(55,65,81,.82)]
-           via-[rgba(55,65,81,.28)]
-           to-transparent"
-  >
+  <div class="aspect-square w-full bg-stone-100">
+    <img
+      src={image}
+      alt={title}
+      loading="lazy"
+      class="h-full w-full object-cover"
+    />
   </div>
-
-  <!-- Content -->
-  <div class="relative z-10 p-4 sm:p-5 lg:p-4 xl:p-6">
+  <div class="p-3 sm:p-4">
     <h3
-      class="text-balance font-[var(--font-heading)] text-xl font-semibold leading-tight text-cream transition-colors duration-300 group-hover:text-cream/80 sm:text-xl md:text-2xl lg:text-3xl"
+      class="text-balance font-[var(--font-heading)] text-xl font-semibold leading-tight text-primary sm:text-2xl"
     >
       {title}
     </h3>
   </div>
 </a>
+
+<style>
+  .category-card {
+    box-shadow: 0 3px 12px rgb(34 29 22 / 5%);
+    transition:
+      box-shadow 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .category-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgb(34 29 22 / 9%);
+  }
+</style>

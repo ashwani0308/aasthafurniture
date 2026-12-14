@@ -1,3 +1,5 @@
+import { homepageRecentProducts } from "./products/index";
+
 export const homepagePageHead = {
   slug: "home",
   title: "Furniture Shop in Muzaffarpur | Aastha Furniture",
@@ -9,37 +11,37 @@ export const homepageCategoryCarousel = {
   items: [
     {
       title: "Bedroom Furniture",
-      image: "/images/furniture/bedroom.webp",
+      image: "/images/category/bedroom-furniture.webp",
       href: "/furniture/bedroom",
     },
     {
       title: "Dining Room Furniture",
-      image: "/images/furniture/dining-room.webp",
+      image: "/images/category/dining-room-furniture.webp",
       href: "/furniture/dining-room",
     },
     {
       title: "Doors & Windows",
-      image: "/images/furniture/door-and-window.webp",
+      image: "/images/category/doors-and-windows.webp",
       href: "/furniture/door-window",
     },
     {
       title: "Living Room Furniture",
-      image: "/images/furniture/living-room.webp",
+      image: "/images/category/living-room-furniture.webp",
       href: "/furniture/living-room",
     },
     {
       title: "Office Furniture",
-      image: "/images/furniture/office-furniture.webp",
+      image: "/images/category/office-furniture.webp",
       href: "/furniture/office",
     },
     {
       title: "Outdoor Furniture",
-      image: "/images/furniture/outdoor-furniture.webp",
+      image: "/images/category/outdoor-furniture.webp",
       href: "/furniture/outdoor-furniture",
     },
     {
       title: "Storage Furniture",
-      image: "/images/furniture/storage-furniture.webp",
+      image: "/images/category/storage-furniture.webp",
       href: "/furniture/storage",
     },
   ],
@@ -271,10 +273,7 @@ export interface RecentWorkContent {
   eyebrow: string;
   heading: string;
   description: string;
-  works: {
-    src: string;
-    alt: string;
-  }[];
+  products: typeof homepageRecentProducts;
   button: {
     label: string;
     href: string;
@@ -286,16 +285,9 @@ export const homepageRecentWorkContent: RecentWorkContent = {
   heading: "Recent works",
   description:
     "Thoughtful spaces, considered details, and furniture made to feel at home.",
-  works: Array.from({ length: 12 }, (_, index) => {
-    const number = index + 1;
-
-    return {
-      src: `/images/gallery/recent/recent-${number}.${number <= 5 ? "webp" : "jpg"}`,
-      alt: `Recent furniture project ${number}`,
-    };
-  }),
+  products: homepageRecentProducts,
   button: {
-    label: "Show all works",
-    href: "#",
+    label: "Explore all products",
+    href: "/products",
   },
 };
