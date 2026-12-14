@@ -20,18 +20,20 @@ export const productCategories = Array.from(
   ).values(),
 );
 
-const homepageProductSlugs = [
-  "bedroom-king-size-beds",
-  "bedroom-queen-size-beds",
-  "living-room-sofa-sets",
-  "doors-and-windows",
-];
-
-export const homepageRecentProducts = homepageProductSlugs.map((slug) => {
-  const product = products.find((item) => item.slug === slug);
-  if (!product) throw new Error(`Homepage product "${slug}" was not found`);
+const firstProductPerCategory = productCategories.map((category) => {
+  const product = products.find(
+    (item) => item.categorySlug === category.slug,
+  );
+  if (!product) {
+    throw new Error(`Product category "${category.slug}" has no products`);
+  }
   return product;
 });
+
+export const homepageRecentProducts = [
+  ...firstProductPerCategory,
+  ...products.filter((product) => !firstProductPerCategory.includes(product)),
+].slice(0, 4);
 
 export const getProductsByCategory = (categorySlug: string) =>
   products.filter((product) => product.categorySlug === categorySlug);
