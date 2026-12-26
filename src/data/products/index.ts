@@ -1,6 +1,7 @@
 import { bedroomProducts } from "./bedroom";
 import { doorWindowProducts } from "./door-window";
 import { livingRoomProducts } from "./living-room";
+import { storageProducts } from "./storage";
 import type { Product } from "./types";
 
 export type { Product } from "./types";
@@ -9,6 +10,7 @@ export const products: Product[] = [
   ...bedroomProducts,
   ...livingRoomProducts,
   ...doorWindowProducts,
+  ...storageProducts,
 ];
 
 export const productCategories = Array.from(

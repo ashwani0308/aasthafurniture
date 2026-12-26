@@ -54,4 +54,14 @@ export const bedroomProducts: Product[] = [
     description:
       "A beautifully designed wooden diwan bed featuring elegant Navgulab-inspired detailing and traditional craftsmanship. Its hand-polished finish enhances the natural shine of the wood while giving it a refined appearance. Built to combine everyday comfort, durability, and useful storage, this bed can be customized in size, carving style, and polish finish. Price may vary depending on customization.",
   },
+  {
+    slug: "sagwan-wood-bow-headboard-bed-flat-sides",
+    name: "Wooden Hand-Carved Diwan Bed",
+    categorySlug,
+    categoryName,
+    image: "/images/gallery/bed/sagwan-bow-headboard-bed.webp",
+    price: "36,360/-",
+    description:
+      "A simple sagwan (teak) wood bed featuring a gently curved bow-shaped headboard on the head side and clean, flat panels across the footboard and both side rails. Hand-polished to a smooth satin finish that highlights the natural wood grain, it can be customized in size, wood polish, and storage configuration. Price may vary depending on customization.",
+  },
 ];
