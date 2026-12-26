@@ -60,7 +60,7 @@ export const bedroomProducts: Product[] = [
     categorySlug,
     categoryName,
     image: "/images/gallery/bed/sagwan-bow-headboard-bed.webp",
-    price: "36,360/-",
+    price: "44,800/-",
     description:
       "A simple sagwan (teak) wood bed featuring a gently curved bow-shaped headboard on the head side and clean, flat panels across the footboard and both side rails. Hand-polished to a smooth satin finish that highlights the natural wood grain, it can be customized in size, wood polish, and storage configuration. Price may vary depending on customization.",
   },
